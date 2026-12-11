@@ -5,15 +5,11 @@ jobs:
   dump:
     runs-on: ubuntu-latest
     steps:
-      - name: Clone and show READMEs
+      - uses: actions/checkout@v4
+      - name: Verify publication files
         run: |
-          for r in enhancing-llms ipsum-lorem-all-you-need optimizing-llms-contextual-reasoning llm-adaptive-learning; do
-            echo "=====REPO: $r"
-            rm -rf /tmp/$r
-            git clone --depth 1 https://github.com/CreatorFlourish/$r /tmp/$r 2>&1 | tail -2
-            echo "--- README head:"
-            head -40 /tmp/$r/README.md 2>/dev/null
-            echo "--- top-level files:"
-            ls /tmp/$r
-            echo "=====ENDREPO: $r"
+          for f in _publications/*.md; do
+            echo "=====FILE: $f"
+            cat "$f"
+            echo "=====END: $f"
           done
