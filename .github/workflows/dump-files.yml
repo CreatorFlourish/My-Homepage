@@ -1,0 +1,15 @@
+name: dump-files
+on:
+  workflow_dispatch:
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dump target files
+        run: |
+          for f in _publications/*.md _includes/archive-single.html _layouts/single.html _pages/publications.html _config.yml _data/cv.json; do
+            echo "=====FILE: $f"
+            cat "$f"
+            echo "=====END: $f"
+          done
