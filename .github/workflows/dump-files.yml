@@ -8,8 +8,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Dump target files
         run: |
-          for f in _publications/*.md _includes/archive-single.html _layouts/single.html _pages/publications.html _config.yml _data/cv.json; do
-            echo "=====FILE: $f"
-            cat "$f"
-            echo "=====END: $f"
-          done
+          echo "=====GREP preprint/review/code/open/github"
+          grep -rniE "preprint|under review|code|open|github|accepted|published|COLM|COML|COAI|COMLW|ICML|ACL|NeurIPS" --include="*.md" --include="*.html" --include="*.yml" --include="*.json" . | grep -v "^./.git/" | head -300
+          echo "=====FILE: _pages/about.md"
+          cat _pages/about.md
+          echo "=====END: _pages/about.md"
+          echo "=====LS _portfolio _talks _posts"
+          ls -la _portfolio _talks _posts 2>/dev/null
+          for f in _portfolio/* _talks/*; do echo "=====FILE: $f"; cat "$f"; echo "=====END: $f"; done
